@@ -63,7 +63,7 @@ pub fn get_favorites(
 				.filter(popularity.ge(min_popularity))
 				.filter(themes.like(theme_filter))
 				.filter(opening_filter)
-				.filter(game_url.like("%black%"))
+				.filter(game_url.not_like("%black%"))
 				.limit(limit)
 				.load::<Puzzle>(&mut conn);
 		} else if side == OpeningSide::Black {
@@ -72,7 +72,7 @@ pub fn get_favorites(
 				.filter(popularity.ge(min_popularity))
 				.filter(themes.like(theme_filter))
 				.filter(opening_filter)
-				.filter(game_url.not_like("%black%"))
+				.filter(game_url.like("%black%"))
 				.limit(limit)
 				.load::<Puzzle>(&mut conn);
 		} else {

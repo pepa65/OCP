@@ -677,7 +677,7 @@ impl OfflinePuzzles {
 			}
 			(_, Message::ExportPGN(file_path)) => {
 				if let Some(file_path) = file_path {
-					export::to_pgn(&self.puzzle_tab.puzzles, &self.lang, file_path);
+					export::to_pgn(&self.puzzle_tab.puzzles, file_path);
 				}
 				Task::none()
 			}

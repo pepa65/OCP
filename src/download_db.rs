@@ -35,8 +35,9 @@ fn download_stream() -> impl Stream<Item = Message> {
 						Ok(response) => {
 							if let Some(total) = response.content_length() {
 								let file = OpenOptions::new()
-									.append(true)
+									.write(true)
 									.read(true)
+									.truncate(true)
 									.create(true)
 									.open(LICHESS_ZST_FILE)
 									.expect("Unable to create lichess db archive.");

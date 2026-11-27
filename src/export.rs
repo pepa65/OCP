@@ -348,7 +348,7 @@ fn gen_diagram_operations(index: usize, puzzle: &config::Puzzle, start_x: i32, s
 	ops
 }
 
-pub fn to_pgn(puzzles: &[config::Puzzle], lang: &lang::Language, path: String) {
+pub fn to_pgn(puzzles: &[config::Puzzle], path: String) {
 	let mut pgn_content = String::new();
 	for puzzle in puzzles.iter() {
 		// Start with a board from the FEN
@@ -356,7 +356,7 @@ pub fn to_pgn(puzzles: &[config::Puzzle], lang: &lang::Language, path: String) {
 		// Add PGN headers
 		pgn_content.push_str("[Event \"Chess Puzzle\"]\n");
 		pgn_content.push_str(&format!("[Site \"https://lichess.org/training/{}\"]\n", puzzle.puzzle_id));
-		pgn_content.push_str(&format!("[Date \"{}\"]\n", chrono::Local::now().format("%Y-%m-%d")));
+		pgn_content.push_str(&format!("[Date \"{}\"]\n", jiff::ZonedDateTime::now().date()));
 		pgn_content.push_str(&format!("[White \"{}\"]\n", if board.side_to_move() == Color::White { "Player" } else { "Opponent" }));
 		pgn_content.push_str(&format!("[Black \"{}\"]\n", if board.side_to_move() == Color::Black { "Player" } else { "Opponent" }));
 		pgn_content.push_str("[Result \"*\"]\n");
@@ -383,7 +383,7 @@ pub fn to_pgn(puzzles: &[config::Puzzle], lang: &lang::Language, path: String) {
 			Square::from_str(&String::from(&first_move[2..4])).unwrap(),
 			PuzzleTab::check_promotion(first_move),
 		);
-		let san_move = config::coord_to_san(&board, String::from(first_move), lang).unwrap();
+		let san_move = config::coord_to_san(&board, String::from(first_move), &lang::Language::English).unwrap();
 		if is_white_to_move {
 			pgn_content.push_str(&format!("{}. {}", move_number, san_move));
 		} else {
@@ -400,7 +400,7 @@ pub fn to_pgn(puzzles: &[config::Puzzle], lang: &lang::Language, path: String) {
 			} else {
 				pgn_content.push(' ');
 			}
-			let san_move = config::coord_to_san(&board, String::from(*chess_move), lang).unwrap();
+			let san_move = config::coord_to_san(&board, String::from(*chess_move), &lang::Language::English).unwrap();
 			pgn_content.push_str(&san_move);
 			// Apply the move to the board
 			let movement = ChessMove::new(
