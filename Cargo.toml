@@ -1,6 +1,6 @@
 [package]
 name = "OCP"
-version = "2.11.20"
+version = "2.11.21"
 edition = "2024"
 rust-version = "1.92"
 authors = ["brianch <brianch@users.noreply.github.com>", "github.com/pepa65"]
@@ -39,7 +39,7 @@ intl-memoizer = "0.5"
 once_cell = "1"
 unic-langid = { version = "0.9", features = ["macros"] }
 diesel = { version = "2.3.12", default-features = false, features = ["sqlite"] }
-lopdf = { version = "0.47", default-features = false }
+lopdf = { version = "0.48", default-features = false }
 open = "5"
 image = { version = "0.25", default-features = false, features = ["jpeg"] }
 include_dir = "0.7.4"
